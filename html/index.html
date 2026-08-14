@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>jrmy_multichar</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="hidden">
+  <div class="stage" id="stage">
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="wash" id="wash" aria-hidden="true"></div>
+
+    <aside class="panel" id="panel" aria-labelledby="mainTitle">
+      <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
+      <header class="phead">
+        <div class="avatar" aria-hidden="true"><img src="assets/jaramiyo-avatar.webp" alt="" width="180" height="180" /><span class="dot"></span></div>
+        <div class="btext">
+          <div class="kicker" data-i18n="brand">personajes</div>
+          <h1 id="mainTitle" data-i18n="hero">Who are you?</h1>
+          <p data-i18n="subtitle">choose who you are today</p>
+        </div>
+        <span class="slots" id="slots" aria-live="polite" data-i18n-aria-label="slots">0 / 0</span>
+      </header>
+
+      <div class="roster" id="roster" aria-labelledby="mainTitle"></div>
+
+      <div class="pacts" id="pacts">
+        <button type="button" class="btn play" id="btnPlay"><span class="ic" data-ic="play" aria-hidden="true"></span><span data-i18n="play">Play</span></button>
+        <button type="button" class="btn del" id="btnDel"><span class="ic" data-ic="trash" aria-hidden="true"></span><span data-i18n="delete">Delete</span></button>
+      </div>
+
+      <div class="sig"><span class="spark" data-ic="sparkles" aria-hidden="true"></span><b>Jaramiyo</b><span class="ver">jrmy_multichar &middot; v1.2.1</span></div>
+    </aside>
+
+    <div class="state" id="loading" role="status" aria-live="polite" aria-atomic="true">
+      <img class="mascot" src="assets/jaramiyo-avatar.webp" alt="" width="180" height="180" />
+      <span class="spin" data-ic="loader" aria-hidden="true"></span>
+      <span data-i18n="loading">Loading characters</span>
+    </div>
+    <div class="state" id="error" role="alert" aria-live="assertive" aria-atomic="true">
+      <img class="mascot" src="assets/jaramiyo-avatar.webp" alt="" width="180" height="180" />
+      <span id="errorText" data-i18n="error">Something went wrong</span>
+      <button type="button" class="mini" id="btnRetry" data-i18n="retry">Retry</button>
+    </div>
+
+    <div class="hint" data-i18n="hint" aria-hidden="true">Click to choose</div>
+
+    <div class="modal" id="createModal" role="dialog" aria-modal="true" aria-labelledby="createTitle" aria-hidden="true">
+      <form class="sheet" id="createSheet">
+        <div class="sheet-head">
+          <span class="mk" data-ic="userPlus" aria-hidden="true"></span>
+          <div><div class="kicker" data-i18n="brand">personajes</div><h2 id="createTitle" data-i18n="createTitle">A new life</h2></div>
+        </div>
+        <div class="row2">
+          <label class="fld"><span data-i18n="firstName">First name</span><input id="fFirst" name="firstname" maxlength="24" autocomplete="off" required /></label>
+          <label class="fld"><span data-i18n="lastName">Last name</span><input id="fLast" name="lastname" maxlength="24" autocomplete="off" required /></label>
+        </div>
+        <div class="row2">
+          <div class="fld"><span id="genderLabel" data-i18n="gender">Gender</span>
+            <div class="seg" id="fGender" role="group" aria-labelledby="genderLabel">
+              <button type="button" class="on" data-v="0" data-i18n="male" aria-pressed="true">Male</button>
+              <button type="button" data-v="1" data-i18n="female" aria-pressed="false">Female</button>
+            </div>
+          </div>
+          <label class="fld" id="fldDob"><span data-i18n="dob">Date of birth</span><input id="fDob" name="dob" type="date" autocomplete="bday" /></label>
+        </div>
+        <label class="fld" id="fldNat"><span data-i18n="nationality">Nationality</span><input id="fNat" name="nationality" maxlength="48" autocomplete="country-name" /></label>
+        <div class="fld"><span id="vibeLabel" data-i18n="vibe">Your vibe</span><div class="vibes" id="fVibe" role="group" aria-labelledby="vibeLabel"></div></div>
+        <div class="fld"><span id="emblemLabel" data-i18n="emblem">Emblem</span><div class="emblems" id="fEmblem" role="group" aria-labelledby="emblemLabel"></div></div>
+        <div class="sheet-acts">
+          <button type="button" class="btn ghost" id="createCancel" data-i18n="cancel">Cancel</button>
+          <button type="submit" class="btn play" id="createGo"><span data-i18n="continue">Continue</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="delTitle" aria-describedby="deleteWarn" aria-hidden="true">
+      <div class="sheet danger">
+        <div class="sheet-head">
+          <span class="mk" data-ic="trash" aria-hidden="true"></span>
+          <div><div class="kicker" data-i18n="delete">Delete</div><h2 id="delTitle" data-i18n="deleteTitle">Delete</h2></div>
+        </div>
+        <p class="warn" id="deleteWarn" data-i18n="deleteWarn">This cannot be undone.</p>
+        <div class="sheet-acts">
+          <button type="button" class="btn ghost" id="delCancel" data-i18n="cancel">Cancel</button>
+          <button type="button" class="btn del delete-confirm" id="delConfirm"><span id="delConfirmText" data-i18n="confirm">Confirm</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <script src="synth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
